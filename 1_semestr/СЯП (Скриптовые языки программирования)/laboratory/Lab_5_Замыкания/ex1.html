@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <label for="search">Поиск мероприятий</label>
+<input
+  id="search"
+  type="search"
+  placeholder="Введите название мероприятия"
+>
+<script>
+    function debounce(callback, delay) {
+    let timer = null;
+
+    return function (text) {
+        if (timer != null) {
+            clearTimeout(timer);
+        }
+
+        timer = setTimeout(() => {
+            callback(text);
+            timer= null;
+        }, delay);
+    }
+}
+
+function searchEvents(query) {
+  console.log(`Выполняется поиск: ${query}`);
+}
+
+const searchInput = document.querySelector('#search');
+if (searchInput) {
+    const handleSearch = debounce(searchEvents, 500);
+
+    searchInput.addEventListener('input', (event) => {
+        handleSearch(event.target.value);
+    });
+}
+
+const debouncedSearch = debounce(searchEvents, 500);
+
+debouncedSearch('j');
+debouncedSearch('ja');
+debouncedSearch('javascript');
+</script>
+</body>
+</html>

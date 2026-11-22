@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Музыкальный проигрыватель</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <h1>Плеер</h1>
+    </header>
+
+    <section class="controls-panel">
+        <input type="text" id="search-input" placeholder="Поиск композиции или исполнителя...">
+        <select id="genre-filter">
+            <option value="all">Все жанры</option>
+            <option value="pop">Поп</option>
+            <option value="rock">Рок</option>
+            <option value="jazz">Джаз</option>
+            <option value="synthwave">Synthwave</option>
+        </select>
+    </section>
+
+    <main class="app-container">
+        
+        <section class="catalog-section">
+            <h2>Каталог треков (<span id="catalog-count">0</span>)</h2>
+            <div id="catalog-container">
+
+            </div>
+        </section>
+
+        <section class="playlist-section">
+            <h2>Мой плейлист (<span id="playlist-count">0</span>)</h2>
+            <div id="playlist-info">
+                <p>Общая продолжительность: <span id="playlist-duration">00:00</span></p>
+            </div>
+            <div id="playlist-container">
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="player-bar">
+        <div class="player-track-info">
+            <img src="imges/bace_img.jpg" alt="Обложка" class="player-cover" id="player-cover">
+            <div>
+                <div class="player-title" id="player-title">Не воспроизводится</div>
+                <div class="player-artist" id="player-artist">—</div>
+            </div>
+        </div>
+        <div class="player-controls">
+            <button class="player-btn">⏮</button>
+            <button class="player-btn play-pause">▶</button>
+            <button class="player-btn">⏭</button>
+        </div>
+    </footer>
+
+    <script src = "script.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery</title>
+</head>
+<body>
+    <script>
+        function Product(title, weight) {
+            this.title = title;
+            this.weight = weight;
+        }
+
+        function DeliveryTariff(title, basePrice, pricePerKilogram, maxWeight) {
+            
+            if (basePrice < 0) {
+                console.log('Цена должна быть положительным числом');
+                return;
+            }
+
+            if (pricePerKilogram < 0) {
+                console.log('Цена за киллоргамм должна быть положительным числом');
+                return;
+            }
+
+            if (maxWeight < 0) {
+                console.log('Макимально допустимый вес должен быть положительным числом');
+                return;
+            }
+
+            this.title = title;
+            this.basePrice = basePrice;
+            this.pricePerKilogram = pricePerKilogram;
+            this.maxWeight = maxWeight;
+
+            this.canDeliver = function(weight) {
+                if(weight > this.maxWeight) {
+                    return false;
+                }
+                else {
+                    return true;
+                }
+            }
+
+            this.calculate = function(weight) {
+                if (weight < 0 || !this.canDeliver(weight)) {
+                    return null;
+                }
+
+                return this.basePrice + weight * this.pricePerKilogram;
+            }
+
+            this.getInfo = function() {
+                console.log(`
+                Название доставки: ${this.title}
+                Базовая стоимость: ${this.basePrice}
+                Стоимость за килограмм: ${this.pricePerKilogram}
+                Максимальный допустимый вес: ${this.maxWeight}`);
+            }
+        }
+
+        // использование
+        const book = new Product("Книга", 1.5);
+        const sofa = new Product("Диван", 45);
+
+        const ecoTariff = new DeliveryTariff("Эко-Курьер", 5, 2, 20);
+
+        console.log(ecoTariff.canDeliver(book.weight)); 
+        console.log(ecoTariff.canDeliver(sofa.weight)); 
+
+        console.log(ecoTariff.calculate(book.weight)); 
+        console.log(ecoTariff.calculate(sofa.weight)); 
+
+        console.log(ecoTariff.getInfo()); 
+    </script>
+</body>
+</html>

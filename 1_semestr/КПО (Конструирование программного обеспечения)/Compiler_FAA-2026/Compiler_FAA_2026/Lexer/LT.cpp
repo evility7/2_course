@@ -1,0 +1,42 @@
+#include "stdafx.h"
+#include "Error.h"
+#include "LT.h"
+
+namespace LT {
+    LexTable Create(int size) {
+        if (size <= 0 || size > LT_MAXSIZE) {
+            throw ERROR_THROW(2);
+        }
+        Entry* ArrayLex = new Entry[size];
+        LexTable ltable;
+        ltable.size = 0;
+        ltable.maxsize = size;
+        ltable.table = ArrayLex;
+        return ltable;
+    }
+
+    void Add(LexTable& lextable, Entry entry) {
+        if (lextable.size >= lextable.maxsize) {
+            throw ERROR_THROW(3);
+        }
+        lextable.table[lextable.size] = entry;
+        lextable.size++;
+    }
+
+    Entry GetEntry(LexTable& lextable, int n) {
+        if (n < 0 || n >= lextable.size) {
+            throw ERROR_THROW(6); // ќшибка: Ёлемент не найден
+        }
+
+        return lextable.table[n];
+    }
+
+    void Delete(LexTable& lextable) {
+        if (lextable.table != nullptr) {
+            delete[] lextable.table;
+            lextable.table = nullptr;
+        }
+        lextable.size = 0;
+        lextable.maxsize = 0;
+    }
+}

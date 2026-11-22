@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // функция
+        function createRegistrationHandler(eventId, callback) {
+            return function(event) {
+                callback(eventId, event)
+            }
+        }
+        // данные
+        function registerForEvent(eventId) {
+  console.log(`Регистрация на мероприятие ${eventId}`);
+}
+
+const handleFirstEvent = createRegistrationHandler(
+  101,
+  registerForEvent
+);
+
+const handleSecondEvent = createRegistrationHandler(
+  205,
+  registerForEvent
+);
+
+handleFirstEvent();
+// 'Регистрация на мероприятие 101'
+
+handleSecondEvent();
+// 'Регистрация на мероприятие 205'
+    </script>
+</body>
+</html>

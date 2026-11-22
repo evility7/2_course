@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product</title>
+</head>
+<body>
+    <script>
+        function Product(id, title, price, category) {
+            this.id = id;
+            this.title = title;
+
+            if (price < 0) {
+                console.log('Цена должна быть положительным числом');
+                return 
+            }
+
+            this.price = price;
+            this.category = category;
+            this.isAvailable = true;
+
+        this.getInfo = function() {
+            console.log(this.id, this.title, this.price, this.category, this.isAvailable);
+        }
+
+        this.changePrice = function(newPrice) {
+            if (newPrice < 0) {
+                console.log('Цена должна быть положительным числом');
+                return;
+            }
+
+            this.price = newPrice;
+        }
+
+        this.applyDiscount = function(percent) {
+            if (percent < 0 || percent > 100) {
+                console.log('Cкидка должна находится в диапазоне от 0 до 100');
+                return;
+            }
+
+            this.price = this.price * ((100 - percent) / 100);
+        }
+
+        this.disable = function() {
+            this.isAvailable = false;
+        }
+
+        this.enable = function() {
+            this.isAvailable = true;
+        }
+        }
+
+        let phone = new Product(2, 'IPhone15', 1500, 'Техника');
+
+        console.log(phone);
+
+        let obj = new Product(1, 'Dodge Challenger', 30000, 'Авто');
+
+        obj.getInfo();
+
+        obj.changePrice(10000);
+        console.log (obj.price);
+
+        obj.applyDiscount(20);
+        console.log (obj.price);
+
+        obj.disable();
+        console.log(obj);
+
+        obj.enable();
+        console.log(obj);
+    </script>
+</body>
+</html>

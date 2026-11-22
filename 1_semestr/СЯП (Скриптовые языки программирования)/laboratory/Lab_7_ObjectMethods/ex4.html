@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+</head>
+<body>
+    <script>
+        const interfaceSettings = {
+        _theme: 'light',
+        _fontSize: 16,
+        _language: 'ru',
+
+        get theme() {
+            return this._theme;
+        },
+
+        set theme(value) {
+            if (value === 'light' || value === 'dark') {
+                this._theme = value;
+            }
+            else {
+                console.log('Тема может принимать только значения "light" и "dark"');
+            }
+        },
+
+        get fontSize() {
+            return this._fontSize;
+        },
+
+        set fontSize(value) {
+            if (typeof value === 'number' && value >= 6 && value <= 70) {
+                this._fontSize = value;
+            }
+            else {
+                console.log('Шрифт может принимать значения только от 6 до 70');
+            }
+        },
+
+        get language() {
+            return this._language;
+        },
+
+        set language(value) {
+            if (value === 'ru' || value === 'en') {
+                this._language = value;
+            }
+            else {
+                console.log('Згачение языка может быть только "ru" (русский) или "en" (английский)');
+            }
+        },
+
+        get cssClasses() {
+            return `theme-${this._theme} size-${this._fontSize} lang-${this._language}`;
+        },
+
+        get summary() {
+            return `Настройки интерфейса:\nТема: ${this._theme}\nШрифт: ${this._fontSize}px\nЯзык: ${this._language}`;
+        },
+        
+        reset() {
+            this.theme = 'light';
+            this.fontSize = 16;
+            this.language = 'ru';
+        }
+}
+
+console.log(interfaceSettings.summary);
+
+interfaceSettings.theme = 'dark';
+interfaceSettings.fontSize = 24;
+interfaceSettings.language = 'en';
+console.log(interfaceSettings.summary);
+
+interfaceSettings.reset();
+console.log(interfaceSettings.summary);
+    </script>
+</body>
+</html>

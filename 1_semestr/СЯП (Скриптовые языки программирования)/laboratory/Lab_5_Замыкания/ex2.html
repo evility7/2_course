@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        function once(callback) {
+            let isActive = false;
+            let result = "";
+            return function callbackOnce(...argc) {
+                if (!isActive) {
+                    isActive = true;
+                    result = callback(...argc);
+                }
+                return result;
+            }
+        }
+        function submitForm() {
+        console.log('Форма отправлена');
+        }
+
+        const submitOnce = once(submitForm);
+
+        submitOnce();
+        submitOnce();
+        submitOnce();
+
+        const initialize = once(() => {
+         return 'Приложение инициализировано';
+        });
+
+        console.log(initialize());
+        // 'Приложение инициализировано'
+
+        console.log(initialize());
+        // 'Приложение инициализировано'
+
+        function fun (callback, value) {
+            if (value > 10) {
+                callback();
+            }
+            else {
+                return value;
+            }
+        }
+
+        fun(submitForm, 15);
+    </script>
+</body>
+</html>

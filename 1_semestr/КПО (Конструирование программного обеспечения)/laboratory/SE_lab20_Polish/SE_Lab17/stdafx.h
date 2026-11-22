@@ -1,0 +1,14 @@
+﻿#pragma once
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <string>
+#include <ctime>
+#include <cstdlib>
+#include <cstdarg>
+#include <cstring>
+#include <cwchar>
+#include "FST.h"
+#include "LT.h"
+#include "IT.h"
+#include <iomanip>

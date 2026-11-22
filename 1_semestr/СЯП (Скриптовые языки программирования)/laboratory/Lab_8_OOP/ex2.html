@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Gallery</title>
+</head>
+<body>
+    <script>
+        class MediaContent {
+            static #counter = 0;
+            #id;
+            #title;
+            #time;
+            #wayToAudio;
+            #_isAvailable = true;
+
+            constructor(id, title, time, wayToAudio) {
+                this.#id = id;
+
+                if (!title || typeof title !== 'string' || title.trim() === "") {
+                    throw new Error("Название не может быть пустым!");
+                }
+                this.#title = title;
+
+                if (typeof time !== 'number' || time < 0) {
+                    throw new Error("Время должно быть положительным числом");
+                }
+                this.#time = time;
+                
+                this.#wayToAudio = wayToAudio;
+                MediaContent.#counter++;
+            }
+
+            get title() { return this.#title; }
+            get id() { return this.#id; }
+            get time() { return this.#time; }
+            get isAvailable() { return this.#_isAvailable; }
+
+            set isAvailable(value) {
+                this.#_isAvailable = Boolean(value);
+            }
+
+            get formattedDuration() {
+                let minutes = Math.floor(this.#time / 60);
+                if (minutes < 10) { minutes = "0" + minutes; }
+
+                let seconds = this.#time % 60;
+                if (seconds < 10) { seconds = "0" + seconds; }
+                
+                return minutes + ":" + seconds;            
+            }
+
+            getInfo() {
+                return `ID: ${this.#id} | Название: ${this.#title} | Длительность: ${this.formattedDuration} | Доступен: ${this.#_isAvailable ? "Да" : "Нет"}`;
+            }
+
+            static getCreatedCount() {
+                return MediaContent.#counter;
+            }
+        }
+
+        // 2 задание
+        class Track extends MediaContent {
+            #executor;
+            #album;
+            #genre;
+
+            constructor(id, title, time, wayToAudio, executor, album, genre) {
+                super(id, title, time, wayToAudio);
+                this.#executor = executor;
+                this.#album = album;
+                this.#genre = genre;
+            }
+
+            getInfo() {
+                return `Композиция: ${this.#executor} — ${this.title}, ${this.formattedDuration}`;
+            }
+        }
+
+        class PodcastEpisode extends MediaContent {
+            #autor;
+            #podcastName;
+            #issuaNumber;
+
+            constructor(id, title, time, wayToAudio, autor, podcastName, issuaNumber) {
+                super(id, title, time, wayToAudio);
+                this.#autor = autor;
+                this.#podcastName = podcastName;
+                this.#issuaNumber = issuaNumber;
+            }
+            
+            getInfo() {
+                return `Подкаст: ${this.#podcastName}, выпуск ${this.#issuaNumber} — ${this.title}`;
+            }
+        }
+
+        // 3 задание
+        class Playlist {
+            #playlistId;
+            #playlistTitle;
+            #_items;
+
+            constructor(id, title, array = []) {
+                this.#playlistId = id;
+                this.#playlistTitle = title;
+                this.#_items = [];
+                
+                array.forEach(item => this.addItem(item));
+            }
+
+            addItem(item) {
+                if (!(item instanceof MediaContent)) {
+                    throw new Error("В плейлист разрешено добавлять только экземпляры MediaContent!");
+                }
+
+                if (this.hasItem(item.id)) {
+                    throw new Error(`Объект с ID ${item.id} уже находится в плейлисте!`);
+                }
+
+                this.#_items.push(item);
+            }
+
+            removeItem(id) {
+                if (!this.hasItem(id)) {
+                    throw new Error(`Элемент с id: ${id} не найден в плейлисте!`);
+                }
+
+                const index = this.#_items.findIndex(item => item.id === id);
+                this.#_items.splice(index, 1);
+            }
+
+            hasItem(id) {
+                return Boolean(this.#_items.find(element => element.id === id));
+            }
+
+            clear() {
+                this.#_items = [];
+            }
+
+            getTotalDuration() {
+                const totalSeconds = this.#_items.reduce((sum, item) => sum + item.time, 0);
+        
+                let minutes = Math.floor(totalSeconds / 60);
+                let seconds = totalSeconds % 60;
+                
+                if (minutes < 10) { minutes = "0" + minutes; }
+                if (seconds < 10) { seconds = "0" + seconds; }
+                
+                return `${String(minutes)}:${String(seconds)}`; // Исправлено форматирование секунд
+            }
+
+            get items() {
+                return [...this.#_items];
+            }
+
+            get itemsCount() {
+                return this.#_items.length;
+            }
+        }
+
+        // задание 4
+        class Player {
+            #reproducibleItems = [];
+            #_currentIndex = -1;
+            #_volume = 50;
+            #_status = 'stopped';
+
+            get currentItem() {
+                if (this.#_currentIndex >= 0 && this.#_currentIndex < this.#reproducibleItems.length) {
+                    return this.#reproducibleItems[this.#_currentIndex];
+                }
+                return null;
+            }
+
+            get status() {
+                return this.#_status;
+            }
+
+            get volume() {
+                return this.#_volume;
+            }
+
+            set volume(value) {
+                if (typeof value !== 'number' || value > 100 || value < 0) {
+                    throw new Error('Громкость должна быть целым числом от 0 до 100!');
+                }
+
+                this.#_volume = value;
+            }
+
+            loadPlylist(playlist) {
+                if (!(playlist instanceof Playlist)) {
+                    throw new Error("Переданный объект не является экземпляром Playlist!");
+                }
+
+                this.#reproducibleItems = playlist.items;
+
+                 if (playlist.itemsCount === 0) {
+                    this.#_currentIndex = -1;
+                }
+                else {
+                    this.#_currentIndex = 0;
+                }
+
+                this.#_status = 'stopped';
+            }
+
+            play() {
+                if (this.#reproducibleItems.length === 0) {
+                    console.log("Ошибка: Список воспроизведения пуст.");
+                    return;
+                }
+
+                this.#_status = "playing";
+            }
+
+            pause() {
+                if (this.#_status === 'playing') {
+                    this.#_status = 'paused';
+                }
+            }
+
+            next() {
+                if (this.#reproducibleItems.length === 0) {
+                    console.log("Список воспроизведения пуст.");
+                    return;
+                }
+
+                if (this.#_currentIndex === this.#reproducibleItems.length - 1) {
+                    this.#_currentIndex = 0;
+                }
+                else {
+                    this.#_currentIndex++;
+                }
+
+                if (this.#_status === "playing") {
+                    this.play();
+                }
+            }
+
+            previous() {
+                if (this.#reproducibleItems.length === 0) {
+                    console.log("Список воспроизведения пуст.");
+                    return;
+                }
+
+                if (this.#_currentIndex === 0) {
+                    this.#_currentIndex = this.#reproducibleItems.length - 1;
+                }
+                else {
+                    this.#_currentIndex--;
+                }
+
+                if (this.#_status === "playing") {
+                    this.play();
+                }
+            }
+
+            getPlayerInfo() {
+                const itemInfo = this.currentItem ? this.currentItem.getInfo() : "Нет трека";
+                return `Статус: ${this.#_status} | Громкость: ${this.#_volume}% | Текущий трек:  ${itemInfo}`;
+            }
+        }
+
+        // задание 5
+        try {
+            const track1 = new Track(1, "Night Drive", 205, "/audio/track1.mp3", "Neon Lights", "Synthwave 1984", "Retrowave");
+            const track2 = new Track(2, "Blinding Lights", 200, "/audio/track2.mp3", "The Weeknd", "After Hours", "Pop");
+            const track3 = new Track(3, "Starboy", 230, "/audio/track3.mp3", "The Weeknd", "Starboy", "R&B");
+            const track4 = new Track(4, "Numb", 185, "/audio/track4.mp3", "Linkin Park", "Meteora", "Alternative");
+            const track5 = new Track(5, "In the End", 216, "/audio/track5.mp3", "Linkin Park", "Hybrid Theory", "Alternative");
+
+            const podcast1 = new PodcastEpisode(6, "Как работает браузер", 1200, "/audio/pod1.mp3", "Web Inside", "Frontend News", 12);
+            const podcast2 = new PodcastEpisode(7, "Введение в ООП", 1800, "/audio/pod2.mp3", "DevTalk", "Junior Path", 1);
+
+            console.log(`Всего создано медиаобъектов: ${MediaContent.getCreatedCount()}`);
+
+            // Общий массив и полиморфизм
+            const mixedArray = [track1, podcast1, track2, podcast2, track3, track4, track5];
+            mixedArray.forEach(item => {
+                console.log(item.getInfo());
+            });
+
+            const playlistFavorites = new Playlist(101, "Любимые треки");
+            const playlistRock = new Playlist(102, "Рок музыка");
+
+            playlistFavorites.addItem(track1);
+            playlistFavorites.addItem(track2);
+            playlistFavorites.addItem(track3);
+            playlistFavorites.addItem(podcast1);
+
+            playlistRock.addItem(track4);
+            playlistRock.addItem(track5);
+
+            playlistFavorites.removeItem(2);
+
+            const player = new Player();
+            player.volume = 70;
+            player.loadPlylist(playlistFavorites);
+            
+            player.play();
+            console.log(player.getPlayerInfo());
+
+            player.next();
+            console.log(player.getPlayerInfo());
+
+            player.next();
+            console.log(player.getPlayerInfo());
+
+            player.previous();
+            console.log(player.getPlayerInfo());
+
+            player.pause();
+            console.log(player.getPlayerInfo());
+
+        } catch (error) {
+            console.error("Ошибка:", error.message);
+        }
+        
+        class People {
+            name;
+            constructor(name) {
+                this.name = name;
+            }
+        }
+
+        class Student extends People {
+            vuz;
+            constructor(name, vuz) {
+                super(name);
+                this.vuz = vuz;
+            }
+        }
+
+        const student1 = new Student("Иван", "БГТУ");
+        console.log(` имя ${student1.name}, вуз ${student1.vuz}`);
+    </script>
+</body>
+</html>

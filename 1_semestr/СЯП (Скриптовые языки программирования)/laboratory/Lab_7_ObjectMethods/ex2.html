@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop</title>
+</head>
+<body>
+    <script>
+        // Конструктор Продукта
+        function Product(id, title, price, category) {
+            this.id = id;
+            this.title = title;
+
+            if (price < 0) {
+                console.log('Цена должна быть положительным числом');
+                return;
+            }
+
+            this.price = price;
+            this.category = category;
+            this.isAvailable = true;
+
+            this.getInfo = function() {
+                console.log(this.id, this.title, this.price, this.category, this.isAvailable);
+            }
+
+            this.disable = function() {
+                this.isAvailable = false;
+            }
+
+            this.enable = function() {
+                this.isAvailable = true;
+            }
+        }
+
+        // Конструктор Корзины
+        function ShoppingCart(userName) {
+            this.name = userName;
+            this.currency = 'BYN';
+            this.discount = 0;
+            this.items = [];
+
+            // Добавление товара
+            this.addItem = function(product, quantity) {
+                if (!product.isAvailable) {
+                    console.log(`Товар "${product.title}" недоступен для заказа`);
+                    return;
+                }
+
+                if (quantity <= 0) {
+                    console.log('Количество добавляемого товара должно быть больше 0');
+                    return;
+                }
+
+                // Проверка: есть ли уже этот товар в корзине
+                const existingItem = this.items.find(el => el.id === product.id);
+                
+                if (existingItem) {
+                    existingItem.count += quantity;
+                    console.log(`Увеличили количество товара "${product.title}" на ${quantity} шт.`);
+                    return;
+                }
+
+                const productCopy = { ...product, count: quantity };
+                this.items.push(productCopy);
+                console.log(`Товар "${product.title}" добавлен в корзину в количестве ${quantity} шт.`);
+            }
+
+            // Изменение количества товара по ID
+            this.changeQuantity = function(productId, quantity) {
+                if (quantity <= 0) {
+                    console.log('Количество товара должно быть положительным числом');
+                    return;
+                }
+
+                const existingItem = this.items.find(el => el.id === productId);
+                if (existingItem) {
+                    existingItem.count = quantity;
+                    console.log(`Количество товара с ID ${productId} изменено на ${quantity} шт.`);
+                } else {
+                    console.log('Элемента с данным ID не существует в корзине');
+                }
+            }
+
+            // Установка скидки
+            this.setDiscount = function(percent) {
+                if (percent < 0 || percent > 100) {
+                    console.log('Скидка должна иметь значение от 0 до 100');
+                    return;
+                }
+                this.discount = percent;
+                console.log(`Установлена скидка: ${percent}%`);
+            }
+
+            // Стоимость до скидки
+            this.getTotalBeforeDiscount = function() {
+                return this.items.reduce((suma, el) => suma + (el.price * el.count), 0);
+            } 
+
+            // Стоимость после скидки
+            this.getTotal = function() {
+                const totalBefore = this.getTotalBeforeDiscount();
+                return totalBefore * ((100 - this.discount) / 100);
+            }
+
+            // Карта товаров
+            this.getSummary = function() {
+                const map = new Map();
+                for (const element of this.items) {
+                    map.set(element.id, element);
+                }
+                return map;
+            } 
+        }
+
+        const laptop = new Product(101, 'Ноутбук', 2500, 'Электроника', 10);
+        const mouse = new Product(102, 'Мышь', 50, 'Периферия', 50);
+        const phone = new Product(103, 'Телефон', 1200, 'Электроника', 5);
+
+        // Сделаем телефон временно недоступным для покупки
+        phone.disable(); 
+
+        console.log("\nСоздаем корзину покупателя");
+        const myCart = new ShoppingCart('Алексей');
+
+        console.log("\nДобавляем товары в корзину");
+        myCart.addItem(laptop, 1);  // Новый товар
+        myCart.addItem(mouse, 2);   // Новый товар
+        myCart.addItem(laptop, 1);  // Повторный товар
+        myCart.addItem(phone, 1);   // Ошибка: товар недоступен
+
+        console.log("\nИзменяем количество прямо в корзине");
+        myCart.changeQuantity(102, 5); // Изменит количество мышек с 2 до 5
+
+        console.log("\nПодсчет стоимости");
+        console.log('Всего товаров в корзине:', myCart.items);
+        console.log('Сумма до скидки:', myCart.getTotalBeforeDiscount(), myCart.currency); // 2500*2 + 50*5 = 5250
+
+        // Применяем скидку 10%
+        myCart.setDiscount(10);
+        console.log('Итоговая сумма со скидкой:', myCart.getTotal(), myCart.currency); // 5250 - 10% = 4725
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+
+ТАБЛИЦА ИДЕНТИФИКАТОРОВ
+
+№    Идентификатор   Тип     Вид     Индекс ТЛ   Значение
+0    fi              INT     FUNC    2           -
+1    x               INT     PAR     5           -
+2    y               INT     PAR     8           -
+3    z               INT     VAR     12          0
+4    fs              STR     FUNC    31          ""
+5    x               STR     PAR     34          ""
+6    b               STR     PAR     37          ""
+7    c               STR     VAR     42          ""
+8    subst           STR     FUNC    47          ""
+9    a               STR     PAR     50          ""
+10   p               INT     PAR     53          -
+11   n               INT     PAR     56          -
+12   c               INT     VAR     59          0
+13   subst           INT     VAR     61          0
+14   1               INT     LIT     65          1
+15   3               INT     LIT     67          3
+16   b               INT     VAR     70          0
+17   integ           INT     VAR     81          0
+18   y               INT     VAR     85          0
+19   z               INT     VAR     89          0
+20   sa              STR     VAR     93          ""
+21   sb              STR     VAR     97          ""
+22   sc              STR     VAR     101         ""
+23   strle           INT     FUNC    106         -
+24   p               STR     PAR     109         ""
+25   x               STR     VAR     112         ""
+26   y               STR     VAR     116         ""
+27   5               INT     LIT     118         5
+28   sa              STR     VAR     120         ""
+29   L30             STR     LIT     122         "???"
+30   sb              STR     VAR     124         ""
+31   L32             STR     LIT     126         "1234567890"
+32   z               STR     VAR     128         ""
+33   fi              STR     VAR     130         ""
+34   sc              STR     VAR     137         ""
+35   fs              STR     VAR     139         ""
+36   strle           STR     VAR     153         ""
+37   0               INT     LIT     159         0
+

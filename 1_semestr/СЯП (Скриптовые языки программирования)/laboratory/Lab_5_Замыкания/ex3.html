@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // функция
+        function filterBy(property) {
+            return (value) => {
+                return(items)=>  {
+                    return items.filter((element) => element[property] === value);
+                }
+            }
+        }
+        // данные
+        const events = [
+  {
+    id: 1,
+    title: 'JavaScript Meetup',
+    category: 'education',
+    isActive: true,
+  },
+  {
+    id: 2,
+    title: 'University Run',
+    category: 'sport',
+    isActive: false,
+  },
+  {
+    id: 3,
+    title: 'React Workshop',
+    category: 'education',
+    isActive: true,
+  },
+];
+
+// применение
+const filterByCategory = filterBy('category');
+const filterEducationEvents = filterByCategory('education');
+
+console.log(filterEducationEvents(events));
+
+    </script>
+</body>
+</html>
