@@ -9,7 +9,7 @@ SetConsoleOutputCP PROTO :DWORD
 GetStdHandle PROTO :DWORD
 WriteConsoleA PROTO :DWORD, :DWORD, :DWORD, :DWORD, :DWORD
 
-STD_OUTPUT EQU -11 ; код запроса консоли на вывод
+STD_OUTPUT EQU -11
 
 .STACK 4096
 

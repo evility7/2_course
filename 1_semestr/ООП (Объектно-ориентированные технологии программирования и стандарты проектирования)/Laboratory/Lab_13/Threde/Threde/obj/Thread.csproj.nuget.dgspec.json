@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\2_kurs\\1_semestr\\OOP\\Laboratory\\Lab_13\\Threde\\Threde\\Thread.csproj": {}
+    "D:\\2_course\\1_semestr\\ООП (Объектно-ориентированные технологии программирования и стандарты проектирования)\\Laboratory\\Lab_13\\Threde\\Threde\\Thread.csproj": {}
   },
   "projects": {
-    "D:\\2_kurs\\1_semestr\\OOP\\Laboratory\\Lab_13\\Threde\\Threde\\Thread.csproj": {
+    "D:\\2_course\\1_semestr\\ООП (Объектно-ориентированные технологии программирования и стандарты проектирования)\\Laboratory\\Lab_13\\Threde\\Threde\\Thread.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\2_kurs\\1_semestr\\OOP\\Laboratory\\Lab_13\\Threde\\Threde\\Thread.csproj",
+        "projectUniqueName": "D:\\2_course\\1_semestr\\ООП (Объектно-ориентированные технологии программирования и стандарты проектирования)\\Laboratory\\Lab_13\\Threde\\Threde\\Thread.csproj",
         "projectName": "Thread",
-        "projectPath": "D:\\2_kurs\\1_semestr\\OOP\\Laboratory\\Lab_13\\Threde\\Threde\\Thread.csproj",
+        "projectPath": "D:\\2_course\\1_semestr\\ООП (Объектно-ориентированные технологии программирования и стандарты проектирования)\\Laboratory\\Lab_13\\Threde\\Threde\\Thread.csproj",
         "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "D:\\2_kurs\\1_semestr\\OOP\\Laboratory\\Lab_13\\Threde\\Threde\\obj\\",
+        "outputPath": "D:\\2_course\\1_semestr\\ООП (Объектно-ориентированные технологии программирования и стандарты проектирования)\\Laboratory\\Lab_13\\Threde\\Threde\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

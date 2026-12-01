@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\2_kurs\\1_semestr\\OOP\\Laboratory\\Lab_15\\AsyncAwait\\AsyncAwait\\AsyncAwait.csproj": {}
+    "D:\\2_course\\1_semestr\\ООП (Объектно-ориентированные технологии программирования и стандарты проектирования)\\Laboratory\\Lab_15\\AsyncAwait\\AsyncAwait\\AsyncAwait.csproj": {}
   },
   "projects": {
-    "D:\\2_kurs\\1_semestr\\OOP\\Laboratory\\Lab_15\\AsyncAwait\\AsyncAwait\\AsyncAwait.csproj": {
+    "D:\\2_course\\1_semestr\\ООП (Объектно-ориентированные технологии программирования и стандарты проектирования)\\Laboratory\\Lab_15\\AsyncAwait\\AsyncAwait\\AsyncAwait.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\2_kurs\\1_semestr\\OOP\\Laboratory\\Lab_15\\AsyncAwait\\AsyncAwait\\AsyncAwait.csproj",
+        "projectUniqueName": "D:\\2_course\\1_semestr\\ООП (Объектно-ориентированные технологии программирования и стандарты проектирования)\\Laboratory\\Lab_15\\AsyncAwait\\AsyncAwait\\AsyncAwait.csproj",
         "projectName": "AsyncAwait",
-        "projectPath": "D:\\2_kurs\\1_semestr\\OOP\\Laboratory\\Lab_15\\AsyncAwait\\AsyncAwait\\AsyncAwait.csproj",
+        "projectPath": "D:\\2_course\\1_semestr\\ООП (Объектно-ориентированные технологии программирования и стандарты проектирования)\\Laboratory\\Lab_15\\AsyncAwait\\AsyncAwait\\AsyncAwait.csproj",
         "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "D:\\2_kurs\\1_semestr\\OOP\\Laboratory\\Lab_15\\AsyncAwait\\AsyncAwait\\obj\\",
+        "outputPath": "D:\\2_course\\1_semestr\\ООП (Объектно-ориентированные технологии программирования и стандарты проектирования)\\Laboratory\\Lab_15\\AsyncAwait\\AsyncAwait\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

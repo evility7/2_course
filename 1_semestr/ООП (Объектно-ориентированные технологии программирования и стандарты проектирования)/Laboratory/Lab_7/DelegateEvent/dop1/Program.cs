@@ -94,7 +94,7 @@ namespace CalculatorApp
             calc.Execute(divide, 2);
             Console.WriteLine($"Разделили на 2: {calc.CurrentValue}");
 
-            Console.WriteLine("\n--- Отмена последних операций ---");
+            Console.WriteLine("\n Отмена последних операций ");
 
             calc.Undo();
             Console.WriteLine($"После 1-й отмены (возврат к 26): {calc.CurrentValue}");

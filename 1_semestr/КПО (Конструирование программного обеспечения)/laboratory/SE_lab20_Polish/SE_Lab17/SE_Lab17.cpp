@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include <iostream>
+#include <iomanip>
 #include "Error.h"
 #include "Parm.h"
 #include "Log.h"
@@ -9,6 +10,8 @@
 #include "IT.h"
 #include "Lexical.h"
 #include "Mfst.h"
+#include "Polish.h"
+
 
 int wmain(int argc, wchar_t* argv[])
 {
@@ -50,6 +53,54 @@ int wmain(int argc, wchar_t* argv[])
             std::cout << "\nОшибка при синтаксическом анализе!" << std::endl;
         }
 
+        std::vector<LT::Entry> before_table(lex.lextable.table, lex.lextable.table + lex.lextable.size);
+
+        for (int i = 0; i < lex.lextable.size; i++)
+        {
+            if (lex.lextable.table[i].lexema[0] == '=' ||
+                lex.lextable.table[i].lexema[0] == LEX_RETURN ||
+                lex.lextable.table[i].lexema[0] == LEX_PRINT)
+            {
+                if (!Polish::PolishNotation(i + 1, lex.lextable, lex.idtable))
+                {
+                    std::cout << "Ошибка преобразования выражения в ПОЛИЗ (позиция в LT: " << i + 1 << ")" << std::endl;
+                }
+            }
+        }
+
+        std::cout << std::left
+            << std::setw(35) << "входная таблица лексем"
+            << "выходная таблица лексем" << std::endl;
+        std::cout << std::string(60, '-') << std::endl;
+
+        for (int i = 0; i < lex.lextable.size; i++)
+        {
+            char left_col[32];
+            char right_col[32];
+
+            snprintf(left_col, sizeof(left_col), "%d  %c", i, before_table[i].lexema[0]);
+
+            char r_ch = lex.lextable.table[i].lexema[0];
+            if (r_ch == '@')
+            {
+                int param_cnt = unsigned char(lex.lextable.table[i].op);
+                snprintf(right_col, sizeof(right_col), "%d  @%d", i, param_cnt);
+            }
+            else if (r_ch == '#')
+            {
+                snprintf(right_col, sizeof(right_col), "%d  null", i);
+            }
+            else
+            {
+                snprintf(right_col, sizeof(right_col), "%d  %c", i, r_ch);
+            }
+
+            std::cout << std::left << std::setw(35) << left_col << right_col << std::endl;
+        }
+
+
+        Log::WriteTables(log, lex.lextable);
+
         LT::Delete(lex.lextable);
         IT::Delete(lex.idtable);
         delete[] in.text;
@@ -76,39 +127,3 @@ int wmain(int argc, wchar_t* argv[])
     system("pause");
     return 0;
 }
-
-//#include <iostream>
-//#include <locale>
-//#include "LT.h"     // таблица лексем
-//#include "IT.h"     // таблица идентификаторов
-//
-//#define EXP1 28     // позиция первого выражения
-//#define EXP2 50     // позиция второго выражения
-//#define EXP3 66     // позиция третьего выражения
-//// и т.д.
-//bool PolishNotation(    // построение польской записи в таблице лексем
-//    int             lextable_pos,   //позиция выражения в lextable
-//    LT::LexTable& lextable,       //таблица лексем
-//    IT::IdTable& idtable         //таблица идентификаторов
-//);
-//// PolishNotation() == true построение польской записи выполнено успешно
-//// PolishNotation() == false построение польской записи не выполнено
-//int _tmain(int argc, _TCHAR* argv[])
-//{
-//    setlocale(LC_ALL, "rus");
-//    LT::LexTable lextable;  //таблица лексем
-//    IT::IdTable idtable;    //таблица идентификаторов
-//    std::cout << 28 << ": польская запись построена" << std::endl;
-//    // заполнение таблиц lextable и idtable см. лаб. 14
-//    if (PolishNotation(EXP1, lextable, idtable))
-//        std::cout << EXP1 << ": польская запись построена" << std::endl;
-//    else    std::cout << EXP1 << ": польская запись не построена" << std::endl;
-//    if (PolishNotation(EXP2, lextable, idtable))
-//        std::cout << EXP2 << ": польская запись построена" << std::endl;
-//    else    std::cout << EXP2 << ": польская запись не построена" << std::endl;
-//    if (PolishNotation(EXP3, lextable, idtable))
-//        std::cout << EXP3 << ": польская запись построена" << std::endl;
-//    else    std::cout << EXP3 << ": польская запись не построена" << std::endl;
-//    //...
-//    return 0;
-//};

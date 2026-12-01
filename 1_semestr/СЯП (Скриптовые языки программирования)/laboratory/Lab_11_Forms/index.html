@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Музыкальный проигрыватель</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <h1>Плеер</h1>
+    </header>
+
+    <section class="controls-panel">
+        <input type="text" id="search-input" placeholder="Поиск композиции или исполнителя...">
+        <select id="genre-filter">
+            <option value="all">Все жанры</option>
+            <option value="pop">Поп</option>
+            <option value="rock">Рок</option>
+            <option value="jazz">Джаз</option>
+            <option value="synthwave">Synthwave</option>
+            <option value="electropop">Electropop</option>
+            <option value="indie pop">Indie Pop</option>
+        </select>
+        <select id="sort-select">
+            <option value="default">Без сортировки</option>
+            <option value="title">По названию (А–Z)</option>
+            <option value="duration">По продолжительности</option>
+        </select>
+        <label class="favorites-toggle">
+            <input type="checkbox" id="favorites-only-checkbox"> Только избранное ★
+        </label>
+    </section>
+
+    <main class="app-container">
+        
+        <section class="catalog-section">
+            <h2>Каталог треков (<span id="catalog-count">0</span>)</h2>
+            <div id="catalog-container">
+
+            </div>
+        </section>
+
+        <section class="playlist-section">
+            <section class="playlist-section">
+
+    <form id="create-playlist-form" class="playlist-form" novalidate>
+        <h3>Создать плейлист</h3>
+        
+        <input 
+            type="text" 
+            id="playlist-name" 
+            name="name" 
+            placeholder="Название (2–40 символов)" 
+            required 
+            minlength="2" 
+            maxlength="40"
+        >
+        
+        <textarea 
+            id="playlist-desc" 
+            name="description" 
+            placeholder="Описание плейлиста (необязательно)" 
+            rows="2"
+        ></textarea>
+        
+        <div class="access-group">
+            <label>
+                <input type="radio" name="access" value="private" checked> Личный
+            </label>
+            <label>
+                <input type="radio" name="access" value="public"> Публичный
+            </label>
+        </div>
+
+        <div id="playlist-form-error" class="form-error"></div>
+
+        <button type="submit" class="btn-accent">Создать плейлист</button>
+    </form>
+
+            <div class="playlist-controls">
+                 <select id="playlist-select" title="Выбрать активный плейлист"></select>
+                <button type="button" id="rename-playlist-btn" title="Переименовать">✏️</button>
+                <button type="button" id="delete-playlist-btn" title="Удалить">🗑️</button>
+            </div>
+            <h2><span id="active-playlist-title">Мой плейлист</span> (<span id="playlist-count">0</span>)</h2>
+            <div id="playlist-info">
+                <p id="active-playlist-desc"></p>
+                <p>Общая продолжительность: <span id="playlist-duration">00:00</span></p>
+            </div>
+            <div id="playlist-container"></div>
+        </section>
+
+    </main>
+
+    <footer class="player-bar">
+    <div class="player-track-info">
+    <img src="imges/bace_img.jpg" alt="Обложка" class="player-cover" id="player-cover">
+    <div>
+        <div class="player-title" id="player-title">Трек не выбран</div>
+        <div class="player-artist" id="player-artist">—</div>
+        <div class="player-status" id="player-status">Статус: Остановлен</div>
+    </div>
+    </div>
+
+    <div class="player-center">
+        <div class="player-controls">
+            <button class="player-btn" id="prev-btn">⏮</button>
+            <button class="player-btn play-pause" id="play-pause-btn">▶</button>
+            <button class="player-btn" id="next-btn">⏭</button>
+        </div>
+        <div class="player-progress-container">
+        <span class="time-current" id="time-current">00:00</span>
+        <input type="range" class="progress-slider" id="progress-slider" min="0" max="100" value="0">
+        <span class="time-total" id="time-total">00:00</span>
+    </div>
+    </div>
+
+    <div class="player-volume-container">
+        <span>🔊</span>
+        <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="80">
+        <span class="volume-percent" id="volume-percent"> </span>
+    </div>
+</footer>
+
+
+    <script src = "script.js"></script>
+</body>
+</html>

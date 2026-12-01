@@ -6,85 +6,50 @@
 */
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks.Dataflow;
 
 public class Student
 {
-    // Свойство для хранения имени студента
-    public string SurName { get; set; }
-    public string Name { get; set; }
+    public string SurName { get; set; } = "";
+    public string Name { get; set; } = "";
 }
-class Program {
-    static void Main(string[] args)
+
+class Program
+{
+    static void Main()
     {
-        // коллекция строк
-        List<string> list = new List<string>();
-        list.Add("bro");
-        list.Add("bro");
-        list.Add("bro");
-
-        list.Add("hello");
-
-        list.Add("hi");
-        list.Add("hi");
-
-        list.Add("good");
-        list.Add("morning");
-        list.Add("break");
-
-        // самое длинное слово
-        string longestWord = list.OrderByDescending(w => w.Length)
-            .FirstOrDefault();
-
-        //Console.WriteLine($"Самое длинное слово: {longestWord}");
-       // Console.WriteLine();
-
-        Dictionary<string, int> countWords = list
-            .GroupBy(w => w)
-            .ToDictionary(g => g.Key, g => g.Count());
-
-        //foreach (var group in countWords) {
-        //    Console.WriteLine($"Слово: {group.Key} встречалось {group.Value} раз");
-        //}
-
-
         List<Student> students = new List<Student>
         {
             new Student { Name = "Иван", SurName = "Петров" },
-            new Student { Name = "Анна", SurName = "Cмирнова" },
-            new Student { Name = "Петр", SurName = "Сидорова" },
-            new Student { Name = "Мария", SurName = "Иванова"},
+            new Student { Name = "Анна", SurName = "Смирнова" },
+            new Student { Name = "Петр", SurName = "Сидоров" },
+            new Student { Name = "Мария", SurName = "Иванова" },
             new Student { Name = "Ольга", SurName = "Кузнецова" }
         };
 
-        var mx = students.OrderByDescending(w => w.SurName.Length)
+        // Студент с самой длинной фамилией
+        Student? longestSurnameStudent = students
+            .OrderByDescending(s => s.SurName.Length)
             .FirstOrDefault();
 
-        var mn = students.OrderBy(w => w.SurName.Length)
+        // Студент с самой короткой фамилией
+        Student? shortestSurnameStudent = students
+            .OrderBy(s => s.SurName.Length)
             .FirstOrDefault();
 
-        var mxStu = students.Max(w => w.SurName.Length);
-        var mnStu = students.Min(w => w.SurName.Length);
-
-        foreach (var student in students)
+        if (longestSurnameStudent != null)
         {
-            if (student.SurName.Length == mxStu)
-            {
-                Console.WriteLine($"Максимальная длина фамилии: {student.Name} {student.SurName}");
-                return;
-            }
+            Console.WriteLine($"Максимальная длина фамилии: {longestSurnameStudent.Name} {longestSurnameStudent.SurName} ({longestSurnameStudent.SurName.Length} букв)");
         }
 
-        foreach (var student in students)
+        if (shortestSurnameStudent != null)
         {
-            if (student.SurName.Length == mnStu)
-            {
-                Console.WriteLine($"Минимальная длина фамилии: {student.Name} {student.SurName}");
-                return;
-            }
+            Console.WriteLine($"Минимальная длина фамилии: {shortestSurnameStudent.Name} {shortestSurnameStudent.SurName} ({shortestSurnameStudent.SurName.Length} букв)");
         }
 
-        Console.WriteLine($"Средняя длина фамилии: {students.Average(el => el.SurName.Length)}");
+        // Средняя длина фамилии
+        double averageLength = students.Average(s => s.SurName.Length);
+        Console.WriteLine($"Средняя длина фамилии: {averageLength:F2}");
     }
-  }
+}

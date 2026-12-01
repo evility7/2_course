@@ -151,6 +151,10 @@ namespace LEX
             if (symbol_lex != '\0')
             {
                 entry.lexema[0] = symbol_lex;
+                if (symbol_lex == LEX_PLUS) {
+                    entry.op = token[0];
+                }
+
                 return entry;
             }
         }

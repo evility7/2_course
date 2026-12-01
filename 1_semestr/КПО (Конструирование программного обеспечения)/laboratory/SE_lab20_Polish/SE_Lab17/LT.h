@@ -28,6 +28,7 @@ namespace LT               // таблица лексем
         char lexema[LEXEMA_FIXSIZE];   // лексема
         int sn;                        // номер строки в исходном тексте
         int idxTI;                     // индекс в таблице идентификаторов или LT_TI_NULLIDX
+        char op = '\0';
 
         Entry();
         Entry(char lex, int sn, int idxTI = LT_TI_NULLIDX);

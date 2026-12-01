@@ -180,7 +180,6 @@ namespace FST {
         );
     }
 
-    // --- Автоматы литералов и идентификаторов ---
 
     FST getFstIntLiteral(const char* str) {
         return FST(str, 2,

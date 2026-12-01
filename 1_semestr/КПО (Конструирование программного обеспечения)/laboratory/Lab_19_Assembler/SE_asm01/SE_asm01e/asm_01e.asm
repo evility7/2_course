@@ -1,15 +1,16 @@
 .586
 .model flat, stdcall
 includelib kernel32.lib
+includelib libucrt.lib 
 
-getmin PROTO :DWORD, :DWORD
-getmax PROTO :DWORD, :DWORD
+EXTRN getmin: proc 
+EXTRN getmax: proc 
 ExitProcess PROTO :DWORD
 SetConsoleOutputCP PROTO :DWORD
 GetStdHandle PROTO :DWORD
 WriteConsoleA PROTO :DWORD, :DWORD, :DWORD, :DWORD, :DWORD
 
-STD_OUTPUT EQU -11 ; код запроса консоли на вывод
+STD_OUTPUT EQU -11
 
 .STACK 4096
 
@@ -96,7 +97,6 @@ main PROC
 	push STD_OUTPUT
 	call GetStdHandle          
 
-	; Вызов вывода на консоль
 	push 0                      
 	push OFFSET written         
 	push ebx                   
