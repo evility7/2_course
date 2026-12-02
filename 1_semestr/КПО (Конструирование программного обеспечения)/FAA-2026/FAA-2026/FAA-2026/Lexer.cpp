@@ -35,6 +35,14 @@ namespace Lex
 
     int ProcessIdentifier(const char* token, LT::LexTable& lextable,
         IT::IdTable& idtable) {
+
+        for (int i = 0; i < idtable.size; i++) {
+            if (idtable.table[i].idtype != IT::L &&
+                std::strncmp(idtable.table[i].id, token, ID_MAXSIZE) == 0) {
+                return i;
+            }
+        }
+
         IT::Entry entry_it;
         std::memset(&entry_it, 0, sizeof(entry_it));
 

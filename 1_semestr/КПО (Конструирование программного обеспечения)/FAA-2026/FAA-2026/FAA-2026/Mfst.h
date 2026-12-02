@@ -14,6 +14,9 @@
 extern int FST_TRACE_n;
 extern char rbuf[205], sbuf[1024], lbuf[1024];
 
+#define MFST_TRACE_ON
+
+#ifdef MFST_TRACE_ON
 #define MFST_TRACE_START std::cout << std::setw(4) << std::left << "Шаг" << ": " \
     << std::setw(20) << std::left << "Правило" \
     << std::setw(30) << std::left << "Входная лента" \
@@ -40,6 +43,16 @@ extern char rbuf[205], sbuf[1024], lbuf[1024];
 #define MFST_TRACE7  std::cout << std::setw(4) << std::left << state.lenta_position << ": " \
                      << std::setw(20) << std::left << rule.getCRule(rbuf, state.nrulechain) \
                      << std::endl;
+#else
+#define MFST_TRACE_START
+#define MFST_TRACE1
+#define MFST_TRACE2
+#define MFST_TRACE3
+#define MFST_TRACE4(c)
+#define MFST_TRACE5(c)
+#define MFST_TRACE6(c,k)
+#define MFST_TRACE7
+#endif
 
 typedef std::stack<short> MFSTSTSTACK;
 

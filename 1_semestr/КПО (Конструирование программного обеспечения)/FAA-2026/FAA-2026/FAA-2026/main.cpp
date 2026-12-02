@@ -8,6 +8,7 @@
 #include "IT.h"
 #include "Lexer.h"
 #include "Mfst.h"
+#include "Semantic.h"
 
 int wmain(int argc, wchar_t* argv[])
 {
@@ -30,10 +31,6 @@ int wmain(int argc, wchar_t* argv[])
         Log::WriteIn(log, in);
 
         Lex::Analyze(in, lex.lextable, lex.idtable);
-
-        Log::WriteTables(log, lex.lextable);
-        Out::WriteInOut(out, lex.idtable);
-
         std::cout << "Ћексический анализ успешно завершен!\n\n";
 
         GRB::Greibach grb = GRB::getGreibach();
@@ -42,12 +39,17 @@ int wmain(int argc, wchar_t* argv[])
         MFST::Mfst mfst(lex, grb);
         std::cout << "MFST инициализирован, лента: " << mfst.lenta_size << std::endl;
 
-
         if (mfst.start())
         {
             mfst.savededucation();
             mfst.printrules();
             std::cout << "\n—интаксический анализ успешно завершен!" << std::endl;
+
+            Semantic::Analyze(lex);
+            std::cout << "—емантический анализ успешно завершен!" << std::endl;
+
+            Log::WriteTables(log, lex.lextable);
+            Out::WriteInOut(out, lex.idtable);
         }
         else
         {

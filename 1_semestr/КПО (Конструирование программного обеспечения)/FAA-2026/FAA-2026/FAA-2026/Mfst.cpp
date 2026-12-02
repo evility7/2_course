@@ -50,6 +50,7 @@ namespace MFST
     Mfst::Mfst(Lex::Lex plex, GRB::Greibach pgrebach) {
         grebach = pgrebach;
         lex = plex;
+
         size_t alloc_size = (size_t)lex.lextable.size + 1;
         lenta_size = (short)alloc_size;
 

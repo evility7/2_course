@@ -17,7 +17,7 @@ namespace IT               // таблица идентификаторов
     struct Entry       // строка таблицы идентификаторов
     {
         int       idxfirstLE = 0;                  // индекс первой строки в таблице лексем
-        char      id[ID_MAXSIZE] = { 0 };              // идентификатор (автоматически усекается до ID_MAXSIZE)
+        char      id[ID_MAXSIZE] = { 0 };              // идентификатор
         IDDATATYPE iddatatype = UNTYPE;                  // тип данных
         IDTYPE     idtype = UNDEF;                      // тип идентификатора
         int        scopeId = 0;           // идентификатор области видимости
